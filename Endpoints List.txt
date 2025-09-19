@@ -1,0 +1,72 @@
+HTTP Method	 Endpoint					Description				Request Body						Response
+1.POST		/api/borrowers				Register a new borrower	{ "name": "...", "email": "..." }	Created Borrower with id
+
+POST /api/borrowers
+Content-Type: application/json
+
+			{
+			  "name": "John Doe",
+			  "email": "john.doe@example.com"
+			}
+
+201 Created
+{
+  "id": "generated-uuid",
+  "name": "John Doe",
+  "email": "john.doe@example.com"
+}
+
+
+2.POST		/api/books					Register a new book		{ "isbn": "...", "title": "...", 
+																"author": "..." }	Created Book with unique id
+																POST /api/books
+Content-Type: application/json
+
+{
+  "isbn": "978-3-16-148410-0",
+  "title": "Example Book",
+  "author": "Author Name"
+}
+
+201 Created
+{
+  "id": "generated-uuid",
+  "isbn": "978-3-16-148410-0",
+  "title": "Example Book",
+  "author": "Author Name",
+  "borrowedBy": null
+}
+
+																
+																
+3.GET			/api/books					Get list of all books		N/A	List of Books
+
+GET /api/books
+
+4.POST		/api/borrowers/
+			{borrowerId}/borrow			Borrow a book by book id  { "bookId": "<bookId>" }	Confirmation message
+			
+POST /api/borrowers/{borrowerId}/borrow
+Content-Type: application/json
+
+{
+  "bookId": "book-uuid-to-borrow"
+}
+
+200 OK
+"Book borrowed successfully."
+
+
+5.POST		/api/borrowers/
+			{borrowerId}/return			Return a borrowed book	{ "bookId": "<bookId>" }	Confirmation message
+			
+POST /api/borrowers/{borrowerId}/return
+Content-Type: application/json
+
+{
+  "bookId": "book-uuid-to-return"
+}
+
+200 OK
+"Book returned successfully."
+
